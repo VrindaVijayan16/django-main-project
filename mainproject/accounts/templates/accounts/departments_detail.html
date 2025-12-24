@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ department.name }} Department</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            margin:0;
+            padding:0;
+        }
+        .container{
+            padding:30px;
+        }
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#fff;
+        }
+        th, td{
+            padding:12px;
+            border:1px solid #ddd;
+            text-align:left;
+        }
+        th{
+            background:#18c1e6;
+            color:#fff;
+        }
+        h2{
+            margin-bottom:15px;
+        }
+        a{
+            text-decoration:none;
+            color:#18c1e6;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Department: {{ department.name }}</h2>
+
+    {% if employees %}
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.email }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No employees in this department.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'home' %}">← Back to Home</a>
+</div>
+
+</body>
+</html>

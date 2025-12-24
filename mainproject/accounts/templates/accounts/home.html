@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+        }
+
+        /* TOP BAR */
+        .topbar{
+            background:#18c1e6;
+            color:white;
+            padding:15px 20px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .user-info{
+            text-align:right;
+            font-size:14px;
+        }
+
+        .user-info a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        /* SIDEBAR */
+        .sidebar{
+            width:220px;
+            background:#6c757d;
+            position:fixed;
+            top:60px;
+            bottom:0;
+            color:white;
+        }
+
+        .sidebar a,
+        .menu-btn{
+            display:flex;
+            align-items:center;
+            padding:12px 20px;
+            color:white;
+            text-decoration:none;
+            font-size:15px;
+            cursor:pointer;
+            border:none;
+            background:none;
+            width:100%;
+        }
+
+        .sidebar a i,
+        .menu-btn i{
+            margin-right:10px;
+        }
+
+        .sidebar a:hover,
+        .menu-btn:hover{
+            background:#5a6268;
+        }
+
+        /* DROPDOWN CARD */
+        .dropdown{
+            display:none;
+            background:#fff;
+            margin:10px;
+            border-radius:6px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.25);
+            overflow:hidden;
+        }
+
+        .item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:10px 15px;
+            font-size:14px;
+            color:#333;
+            border-bottom:1px solid #eee;
+        }
+
+        .item:last-child{
+            border-bottom:none;
+        }
+
+        .item a{
+            text-decoration:none;
+            color:#18c1e6;
+            font-weight:bold;
+            font-size:13px;
+        }
+
+        .item:hover{
+            background:#f2f2f2;
+        }
+
+        /* CONTENT */
+        .content{
+            margin-left:220px;
+            padding:30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <h2>Employee Dashboard</h2>
+    <div class="user-info">
+        👤 {{ request.user.username }} <br>
+        {{ request.user.email }} |
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <a href="{% url 'home' %}">
+        <i class="fa fa-home"></i> Home
+    </a>
+
+    <!-- DEPARTMENT -->
+    <button class="menu-btn" onclick="toggleDept()">
+        <i class="fa fa-building"></i> Department
+        <i class="fa fa-caret-down" style="margin-left:auto;"></i>
+    </button>
+
+    <div id="deptBox" class="dropdown">
+
+        <!-- ADD DEPARTMENT -->
+        <div class="item">
+            <span><i class="fa fa-plus-circle"></i> Add Department</span>
+            <a href="{% url 'add_department' %}">Open</a>
+        </div>
+
+        {% for dept in departments %}
+        <div class="item">
+            <span>{{ dept.name }}</span>
+            <a href="{% url 'department_detail' dept.id %}">View</a>
+        </div>
+        {% empty %}
+        <div class="item">
+            <span>No Departments</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- EMPLOYEE -->
+    <button class="menu-btn" onclick="toggleEmp()">
+        <i class="fa fa-users"></i> Employee
+        <i class="fa fa-caret-down" style="margin-left:auto;"></i>
+    </button>
+
+    <div id="empBox" class="dropdown">
+        <div class="item">
+            <span><i class="fa fa-user-plus"></i> Add Employee</span>
+            <a href="{% url 'add_employee' %}">Open</a>
+        </div>
+        <div class="item">
+            <span><i class="fa fa-list"></i> Employee List</span>
+            <a href="{% url 'employee_list' %}">Open</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+    <h3>Welcome {{ request.user.username }}</h3>
+    <p>Select options from the sidebar.</p>
+</div>
+
+<script>
+function toggleDept(){
+    const box = document.getElementById("deptBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function toggleEmp(){
+    const box = document.getElementById("empBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

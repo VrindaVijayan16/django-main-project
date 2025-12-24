@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Departments</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+        }
+
+        .topbar{
+            background:#18c1e6;
+            color:white;
+            padding:15px 20px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .container{
+            padding:30px;
+        }
+
+        .header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+        }
+
+        .header a{
+            background:#18c1e6;
+            color:white;
+            padding:10px 15px;
+            text-decoration:none;
+            border-radius:4px;
+            font-size:14px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td{
+            padding:12px;
+            text-align:left;
+            border-bottom:1px solid #ddd;
+        }
+
+        th{
+            background:#6c757d;
+            color:white;
+        }
+
+        tr:hover{
+            background:#f9f9f9;
+        }
+
+        .view-btn{
+            color:#18c1e6;
+            font-weight:bold;
+            text-decoration:none;
+        }
+
+        .empty{
+            text-align:center;
+            padding:20px;
+            color:#999;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <h2>Departments</h2>
+    <a href="{% url 'home' %}" style="color:white;text-decoration:none;">
+        <i class="fa fa-home"></i> Home
+    </a>
+</div>
+
+<div class="container">
+
+    <div class="header">
+        <h3>Department List</h3>
+        <a href="{% url 'add_department' %}">
+            <i class="fa fa-plus"></i> Add Department
+        </a>
+    </div>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Department Name</th>
+            <th>Action</th>
+        </tr>
+
+        {% for dept in departments %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ dept.name }}</td>
+            <td>
+                <a class="view-btn"
+                   href="{% url 'department_detail' dept.id %}">
+                    View
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" class="empty">
+                No Departments Found
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

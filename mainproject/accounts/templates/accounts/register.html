@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<style>
+body{background:#eee;font-family:Arial}
+.box{width:380px;margin:100px auto;border:1px solid #1ec1e8;background:#fff;border-radius:5px}
+.header{background:#1ec1e8;color:white;padding:15px;font-size:22px}
+.content{padding:20px}
+input{width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccc}
+.error{color:#d9534f;font-size:14px}
+button{background:#1ec1e8;color:white;border:none;padding:10px;width:100%;border-radius:4px}
+</style>
+</head>
+
+<body>
+<div class="box">
+<div class="header">👤 Registration</div>
+<div class="content">
+
+{% for message in messages %}
+<div class="error">{{ message }}</div>
+{% endfor %}
+
+<form method="post">
+{% csrf_token %}
+<input type="text" name="username" placeholder="Username">
+<input type="password" name="password" placeholder="Password">
+<input type="password" name="confirm" placeholder="Confirm Password">
+<button type="submit">Register</button>
+</form>
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Employee</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+        }
+
+        /* TOP BAR */
+        .topbar{
+            background:#18c1e6;
+            color:white;
+            padding:15px 20px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .user-info{
+            text-align:right;
+            font-size:14px;
+        }
+
+        .user-info a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        /* SIDEBAR */
+        .sidebar{
+            width:220px;
+            background:#6c757d;
+            position:fixed;
+            top:60px;
+            bottom:0;
+            color:white;
+        }
+
+        .sidebar a{
+            display:flex;
+            align-items:center;
+            padding:12px 20px;
+            color:white;
+            text-decoration:none;
+            font-size:15px;
+        }
+
+        .sidebar a i{
+            margin-right:10px;
+        }
+
+        .sidebar a:hover{
+            background:#5a6268;
+        }
+
+        /* CONTENT */
+        .content{
+            margin-left:220px;
+            padding:30px;
+        }
+
+        /* FORM CARD */
+        .card{
+            max-width:500px;
+            background:#fff;
+            padding:25px;
+            border-radius:6px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.15);
+            border:2px solid #18c1e6;
+        }
+
+        .card h2{
+            margin-bottom:20px;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        input, select{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:4px;
+        }
+
+        button{
+            background:#18c1e6;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:4px;
+            cursor:pointer;
+            float:right;
+        }
+
+        button:hover{
+            background:#0ea5c6;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <h2>Employee Dashboard</h2>
+    <div class="user-info">
+        👤 {{ request.user.username }} <br>
+        {{ request.user.email }} |
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <a href="{% url 'home' %}">
+        <i class="fa fa-home"></i> Home
+    </a>
+
+    <a href="{% url 'employee_list' %}">
+        <i class="fa fa-users"></i> Employee
+    </a>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+    <div class="card">
+        <h2>Add New Employee</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Employee ID</label>
+                <input type="text" name="empid" placeholder="EMP ID">
+            </div>
+
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" placeholder="Name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <select name="department" required>
+                    {% for dept in departments %}
+                        <option value="{{ dept.id }}">{{ dept.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Salary</label>
+                <input type="number" name="salary" placeholder="Salary" required>
+            </div>
+
+            <div class="form-group">
+                <label>Photo</label>
+                <input type="file" name="photo">
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
